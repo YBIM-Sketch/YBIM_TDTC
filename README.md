@@ -37,6 +37,18 @@
 
 ---
 
+### 🧩 3.1 Bộ Công Cụ Gán Dữ Liệu 3D Cho Từng Công Tác (4D Task Assignment Suite)
+
+- **Split-Screen Panel Integration**: Chia đôi màn hình Viewer 3D và Bảng Quản lý Công tác 4D (`ColTaskPanel3D`) với thanh kéo GridSplitter linh hoạt và nút bấm `📊 Bảng Công Tác 4D` trên Ribbon để Ẩn/Hiện 1-click.
+- **Trực quan hóa Trạng thái Gán 3D**: Tìm kiếm công tác bằng ô `TxtSearchTask3D` (theo WBS/Tên) và quan sát trực tiếp Badge trạng thái `✓ X Cấu kiện` (Xanh lá) hoặc `Chưa gán` (Xám).
+- **Thao tác 1-Click Ribbon & Quick Card**:
+  - `🔗 Gán Cấu Kiện Chọn`: Gán danh sách GUID 3D đang chọn trong 3D Viewport cho công tác đang chọn.
+  - `👁️ Xem Đã Gán`: Tô màu highlight cấu kiện đã liên kết với công tác.
+  - `⚡ Gán Tự Động`: Gán hàng loạt cấu kiện cho công tác theo quy tắc Level/Category.
+  - `❌ Xóa Gán`: Xóa liên kết 3D khỏi công tác.
+
+---
+
 ### 🔑 4. Động Cơ Cấp Phép Bản Quyền 3 Gói (Basic, Pro, Enterprise)
 
 - **Mã hóa AES-256 6 trường thông tin**: `Email | HardwareId | ExpirationDate | Edition | MaxUsers | MaintenanceDate`.
@@ -44,6 +56,22 @@
   - 🟢 **BASIC**: Tiến độ CPM cơ bản, Gantt 2D SkiaSharp, Nhập/Xuất Excel & Project XML, Viewer 3D GLB/IFC.
   - 🔵 **PROFESSIONAL**: Đầy đủ tính năng Basic + Tối ưu AI Di truyền GA, Tua 4D Growth Animation, 5D QTO Metadata, Tiến độ Xiên LOB, Xuất Video 4K AI Voiceover & PPTX Vector, QC Audit.
   - 🟣 **ENTERPRISE**: Đầy đủ tính năng Pro + OpenBIM IFC 4.3 WorkSchedule, REST API/SDK ERP Integration, In ấn Gantt TCVN/ISO.
+
+---
+
+### 🏢 5. Bộ Chức Năng Doanh Nghiệp Pro (v0.2.1-PRO)
+
+- **OpenBIM IFC 4.3 WorkSchedule Engine (`Services/IfcWorkScheduleService`)**: Đọc/Ghi dữ liệu tiến độ chuẩn ISO 16739-1:2024 (STEP `.ifc` & `.ifcxml`), bảo toàn ma trận CPM `IfcRelSequence` và liên kết 3D GUID `IfcRelAssignsToProcess`.
+- **Embedded REST API Server & SDK ERP Gateway (`Services/ErpRestApiService`)**: Chạy ngầm `HttpListener` trên port 8085 kết nối 2 chiều SAP, Odoo, Bravo ERP với 4 Endpoints (`health`, `tasks`, `evm`, `resources`) và xác thực API Key `X-YBIM-API-Key`.
+- **In ấn Vector Gantt TCVN 5671:2012 / ISO 7200 (`Services/TcvnGanttPrintService`)**: Render Khung tên bản vẽ kỹ thuật Việt Nam chuẩn ISO 7200, phân trang A0-A4 (Landscape/Portrait), xem trước realtime, in trực tiếp `PrintDialog` và xuất PDF Vector sắc nét.
+
+---
+
+### 🛡️ 6. Tối Ưu Hóa Trải Nghiệm & Rà Soát Mã Nguồn Tiêu Chuẩn (Global Standards Code Hardening)
+
+- **Strix AI Security Scanner**: Vá triệt để các lỗ hổng Timing Attack trong xác thực REST API (`CryptographicOperations.FixedTimeEquals`) và phòng chống Command Injection trong xử lý quy trình nền. Nâng cấp mã hóa `Rfc2898DeriveBytes` sang tiêu chuẩn HMAC-SHA256 1000 iterations.
+- **Làm sạch Mã Nguồn (Clean Code & Warning Elimination)**: Hoàn thành rà soát và triệt tiêu 100% các khối lệnh "nuốt ngoại lệ" rỗng (`catch(Exception) {}`). Nâng cấp các API đồ họa lỗi thời như `SKPaint.TextSize` sang `SKFont.Size` và giải quyết xung đột namespace chuẩn xác.
+- **Bản Vá Hiển Thị 3D BIM Viewer**: Sửa đổi luồng khởi chạy WebView2 và tinh chỉnh logic CSS, khắc phục hoàn toàn hiện tượng kẹt màn hình "Engine: Detecting..." (màn hình đen) khi khách hàng mở File chưa gán mô hình BIM. Hiển thị thông báo dẫn đường thân thiện và tự động đồng bộ WebView2 Context vào vùng an toàn của `%LOCALAPPDATA%`.
 
 ---
 
@@ -84,36 +112,12 @@ graph TD
 | **Chi phí & Triển khai (TCO)**          | 🚀**Portable LiteDB, 100% Offline**          | ❌ $3,000 - $5,000/năm | ⚠️ $1,000+ / user | ❌ $4,000 - $8,000/năm | ❌ $3,500 - $7,000/năm |                      |                           |
 
 ---
-
-## 🛠️ Hướng Dẫn Đóng Gói & Phát Hành Bản Cài Đặt (Release Packaging)
-
-Tự động biên dịch bản Release với Obfuscar bảo vệ mã nguồn 100/100, tạo bộ cài Wizard `.exe` và nén file ZIP phát hành:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\package_release.ps1
-```
-
-**Sản phẩm kết xuất tự động tại thư mục dự án:**
-
-- 📦 **File cài đặt Wizard (.exe):** `release_output/YBIM_TDTC_Setup_v0.2.1.exe`
-- 🗂️ **File ZIP phát hành:** `YBIM_TDTC_v0.2.1.zip`
-
----
-
-## 🔑 Hướng Dẫn Sử Dụng Trình Sinh Key Admin (`YBIM_KeyGen`)
-
-1. Mở `YBIM_KeyGen.exe`
-2. Nhập **Email khách hàng** và **Mã máy (Hardware ID)**
-3. Lựa chọn gói bản quyền:
-   - `BASIC` (Kỹ sư cá nhân - 1 máy)
-   - `PROFESSIONAL` (Nhà thầu SME - Floating Users)
-   - `ENTERPRISE` (Tổng thầu / Tập đoàn lớn - ERP API Integration)
-4. Bấm **"TẠO LICENSE KEY 3 GÓI"** $\rightarrow$ Copy Key gửi cho khách hàng.
-
 ---
 
 ## 📚 Các Lần Cập Nhật Nâng Cấp Nổi Bật Gần Đây
 
+- **Rà soát An ninh & Bảo mật Strix AI Scanner (v0.2.1-3D):** Gia cố xác thực API Key chống tấn công timing attack bằng `FixedTimeEquals`, mã hóa HMAC-SHA256 chuẩn PBKDF2 và tham số hóa lệnh subprocess `ArgumentList` bảo vệ 100% trước Command Injection.
+- **Chuẩn hóa Động cơ Tiến độ CPM & TCTO:** Tính toán Slack theo ngày làm việc thực tế (`YCalendar.GetWorkingDaysBetween`), tịnh tiến ngày tiến độ AI theo lịch làm việc và cố định độ dốc chi phí nén `CostSlope` chuẩn TCTO.
 - **Kết xuất Video Báo Cáo & Lọc Lũy Kế Theo Ngày (v0.2.1-3D):** Engine Hyperframes cục bộ & Thuyết minh Giọng nói AI bằng `edge-tts` dynamic duration sync qua `ffprobe`.
 - **PowerPoint Slide Vector (.pptx) & S-Curve động:** Xuất bản slide dạng hình vẽ Vector và tích hợp biểu đồ Excel S-Curve nhấp đúp chỉnh sửa trực tiếp.
 - **Trình mô phỏng 4D BIM Growth Animation:** Đồng bộ WebView2 + Three.js clipping plane mô phỏng thi công mọc từ dưới lên.
