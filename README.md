@@ -1,4 +1,4 @@
-# 🏗️ YBIM TDTC Pro v0.2.1-3D — Phần Mềm Quản Lý Tiến Độ Thi Công BIM 4D/5D & Tối Ưu Hóa AI
+# 🏗️ YBIM TDTC Pro v0.2.1-3D — Phần Mềm Quản Lý Tiến Độ Thi Công BIM 4D/5D & Tối Ưu Hóa
 
 [![Build Status](<https://img.shields.io/badge/Build-Succeeded%200%20Errors-success?style=for-the-badge&logo=dotnet>)](https://github.com/)
 [![Framework](<https://img.shields.io/badge/.NET-8.0%20WPF%20Native-512BD4?style=for-the-badge&logo=dotnet>)](https://dotnet.microsoft.com/)
